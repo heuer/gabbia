@@ -115,7 +115,7 @@ def finish_release(session):
     """\
     Finishes the release.
 
-    * Merges the branch release-VERSION_NUMBER into master
+    * Merges the branch release-VERSION_NUMBER into main
     * Creates a tag VERSION_NUMBER
     * Increments the development version
     """
@@ -143,14 +143,14 @@ def build_release(session):
     Builds a release: Creates sdist and wheel
     """
     version = _validate_version(session)
-    session.install('build', 'wheel')
+    session.install('flit-core')
     git = partial(session.run, 'git', external=True)
     git('fetch')
     git('fetch', '--tags')
     git('checkout', version)
     shutil.rmtree('dist', ignore_errors=True)
-    session.run('python', '-m', 'build', '--no-isolation')
-    git('checkout', 'master')
+    session.run('flit', 'build', external=True)
+    git('checkout', 'main')
 
 
 @nox.session(name='upload-release', python=_PY_DEFAULT_VERSION)
