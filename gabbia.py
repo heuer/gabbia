@@ -92,9 +92,9 @@ except ImportError:
 
 __all__: Final = ['run', 'Config']
 
-__version__: Final = '0.1.0.dev0'
+__version__: Final = '0.1.0'
 
-_DEBUG: Final = True
+_DEBUG: Final = False
 
 logger: Final = logging.getLogger(__name__)
 
