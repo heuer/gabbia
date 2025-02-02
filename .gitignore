@@ -1,0 +1,8 @@
+.venv/
+.idea/
+build/
+dist/
+protocols/
+*.egg-info/
+src/gabbia
+__pycache__

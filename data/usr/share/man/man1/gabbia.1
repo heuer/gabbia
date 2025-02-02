@@ -1,0 +1,261 @@
+.\" Man page generated from reStructuredText.
+.
+.
+.nr rst2man-indent-level 0
+.
+.de1 rstReportMargin
+\\$1 \\n[an-margin]
+level \\n[rst2man-indent-level]
+level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
+-
+\\n[rst2man-indent0]
+\\n[rst2man-indent1]
+\\n[rst2man-indent2]
+..
+.de1 INDENT
+.\" .rstReportMargin pre:
+. RS \\$1
+. nr rst2man-indent\\n[rst2man-indent-level] \\n[an-margin]
+. nr rst2man-indent-level +1
+.\" .rstReportMargin post:
+..
+.de UNINDENT
+. RE
+.\" indent \\n[an-margin]
+.\" old: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.nr rst2man-indent-level -1
+.\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.in \\n[rst2man-indent\\n[rst2man-indent-level]]u
+..
+.TH "GABBIA" "1" "Feb 02, 2025" "0.1.0.dev0" "Gabbia"
+.SH NAME
+gabbia \- Gabbia - A Wayland kiosk
+.SH SYNOPSIS
+.sp
+\fBgabbia\fP [\fIoptions\fP] application
+.SH DESCRIPTION
+.sp
+\fBgabbia\fP is a Wayland kiosk.
+.sp
+It can be used to run a single application in maximized mode.
+.SH COMMAND LINE OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-version
+Shows Gabbia’s version and exit
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-h, \-\-help
+Show a help message which lists all commands and exit
+.UNINDENT
+.SS Keyboard Options
+.INDENT 0.0
+.TP
+.B \-\-kb\-layout ALPHA_CODE
+Sets the keyboard layout. The layout should be determined by providing an alpha code
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kb\-opts OPTIONS
+Sets the keyboard options.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kb\-variant VARIANT
+Sets the keyboard variant.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kb\-rate RATE
+Sets the keyboard rate.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kb\-delay DELAY
+Sets the keyboard delay.
+.UNINDENT
+.SS Cursor Options
+.INDENT 0.0
+.TP
+.B \-\-cursor\-theme CURSOR_THEME
+Sets the cursor theme.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cursor\-size CURSOR_SIZE
+Sets the cursor size
+.UNINDENT
+.SS Forgein toplevel management
+.INDENT 0.0
+.TP
+.B \-\-no\-ftm
+Disables support for the foreign toplevel management protocol
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-full\-ftm
+Indicates that all toplevels should be available through the
+foreign toplevel management protocol. By default, only the
+current focused toplevel will be made available.
+.UNINDENT
+.SS Dimming
+.INDENT 0.0
+.TP
+.B \-\-no\-dim
+Disables dimming of unfocused windows
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dim\-color COLOR
+Sets the dim color.
+The value must be a hexadecimal RGB(A) value with a length 3, 6, or 8
+characters. A hash sign at the beginning is optional.
+.sp
+The dim color is ignored if –no\-dim was provided.
+.UNINDENT
+.SS Logging
+.INDENT 0.0
+.TP
+.B \-\-log\-level LOG_LEVEL
+Sets the logging level for Gabbia. Either a numerical value or the
+name of the log level.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-log\-level\-wlr LOG_LEVEL
+Sets the log level of the wlroots logger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-wlr\-log
+Disables the wlroots logger.
+.UNINDENT
+.SS Other Options
+.INDENT 0.0
+.TP
+.B \-\-csd
+Disables server side decorations (default) and enables client side decorations.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-vt
+Enables switching to another terminal (disabled by default).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-x
+Disables support for XWayland even if XWayland may be available.
+This limits Gabbia to run Wayland applications, only.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-default\-wayland\-socket
+Tries to use “wayland\-0” as socket name.
+.sp
+By default, Gabbia avoids “wayland\-0” and uses “wayland\-1” or any higher
+value.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-fullscreen\-color COLOR
+Sets the color of the fullscreen background.
+.sp
+If a fullscreen window does not fill the complete screen, the background
+color is used to hide other applications according to the XDG Shell protocol.
+.sp
+The value must be a hexadecimal RGB(A) value with a length 3, 6, or 8
+characters. A hash sign at the beginning is optional.
+.sp
+Although not enforced by Gabbia, it may make sense to use a non\-tranparent
+color.
+.UNINDENT
+.SH ENVIRONMENT
+.SS DISPLAY
+.INDENT 0.0
+.INDENT 3.5
+If run with XWayland support, Gabbia sets this environment variable
+to the XWayland server.
+.UNINDENT
+.UNINDENT
+.SS WAYLAND_DISPLAY
+.INDENT 0.0
+.INDENT 3.5
+This environment variable is set by Gabbia to the Wayland socket name.
+.UNINDENT
+.UNINDENT
+.SS XCURSOR_THEME
+.INDENT 0.0
+.INDENT 3.5
+Specifies the cursor theme.
+.UNINDENT
+.UNINDENT
+.SS XCURSOR_SIZE
+.INDENT 0.0
+.INDENT 3.5
+Specifies the cursor size.
+.UNINDENT
+.UNINDENT
+.SS WLC_REPEAT_RATE
+.INDENT 0.0
+.INDENT 3.5
+Spefifies the keyboard repeat rate.
+.UNINDENT
+.UNINDENT
+.SS WLC_REPEAT_DELAY
+.INDENT 0.0
+.INDENT 3.5
+Specifies the keyboard repeat delay.
+.UNINDENT
+.UNINDENT
+.SS XKB_DEFAULT_RULES, XKB_DEFAULT_LAYOUT, XKB_DEFAULT_VARIANT, XKB_DEFAULT_OPTIONS
+.INDENT 0.0
+.INDENT 3.5
+Configures the xkb keyboard settings, see \fBxkeyboard\-config(7)\fP
+.UNINDENT
+.UNINDENT
+.SH EXIT STATUS
+.sp
+\fBgabbia\fP exits 0 on success, and 1 if an error occurs.
+.SH EXAMPLES
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+$ gabbia alacritty
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Starts alacritty as maximized application.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+$ gabbia \-\- firefox https://gabbia.org/
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Starts Firefox and opens the provided URL.
+.SH INTERNET RESOURCES
+.INDENT 0.0
+.INDENT 3.5
+.INDENT 0.0
+.IP \(bu 2
+Main website: \X'tty: link https://gabbia.org/'\fI\%https://gabbia.org/\fP\X'tty: link'
+.IP \(bu 2
+Documentation: \X'tty: link https://docs.gabbia.org/'\fI\%https://docs.gabbia.org/\fP\X'tty: link'
+.IP \(bu 2
+Bug reports: \X'tty: link https://github.com/heuer/gabbia/issues/'\fI\%https://github.com/heuer/gabbia/issues/\fP\X'tty: link'
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.SH LICENSING
+.sp
+Gabbia is distributed under the MIT License. See the file “LICENSE” in
+the source distribution for information on terms and conditions.
+.SH COPYRIGHT
+2024 - 2025, Lars Heuer
+.\" Generated by docutils manpage writer.
+.
