@@ -1392,26 +1392,20 @@ class Server:
         logger.debug('Event: LayerShell new_surface_event')
         if not layer_surface.output and self.current_screen:
             layer_surface.output = self.current_screen.output
-        logger.debug('-------------- HERE XXXX')
         if not layer_surface.output or not layer_surface.output.data:
             logger.debug('Cannot find output the layer is referring to. Ignore request')
             layer_surface.destroy()
             return
-        logger.debug('-------------- HERE before screen')
         screen = cast(Screen, layer_surface.output.data)
         parent_tree = self.layer_trees[layer_surface.current.layer]
         scene_layer = Scene.layer_surface_v1_create(parent_tree, layer_surface)
         popup_tree = SceneTree.create(parent_tree)
-        logger.debug('-------------- HERE before Layer constructor')
         layer = Layer(server=self, layer_surface=layer_surface,
                       scene_layer=scene_layer, popup_tree=popup_tree)
-        logger.debug('-------------- HERE')
         self._layers.add(layer)
         screen.layers[layer.index].append(layer)
         screen.arrange_layers()
-        logger.debug('-------------- HERE after arrange')
         self._update_view_positions()
-        logger.debug('-------------- HERE after view pos')
 
     def on_layer_map(self, layer: Layer):
         assert layer.layer_surface.output
