@@ -12,7 +12,7 @@ def test_default_config():
         assert cfg.auto_terminate
         assert cfg.allow_vt_change
     else:
-        assert not cfg.auto_terminate
+        assert cfg.auto_terminate
         assert not cfg.allow_vt_change
 
 
