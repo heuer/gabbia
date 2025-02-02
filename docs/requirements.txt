@@ -1,2 +1,2 @@
-sphinx<8.2.0
+sphinx<7.4.0
 piccolo_theme<0.25.0
