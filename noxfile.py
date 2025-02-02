@@ -143,12 +143,13 @@ def build_release(session):
     Builds a release: Creates sdist and wheel
     """
     version = _validate_version(session)
-    session.install('flit-core')
     git = partial(session.run, 'git', external=True)
     git('fetch')
     git('fetch', '--tags')
     git('checkout', version)
     shutil.rmtree('dist', ignore_errors=True)
+    session.install('-Ur', 'requirements.txt')
+    session.install('flit')
     session.run('flit', 'build', external=True)
     git('checkout', 'main')
 
