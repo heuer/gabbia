@@ -33,6 +33,7 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 source_suffix = '.rst'
 
 html_theme = 'piccolo_theme'
+html_static_path = ['_static']
 html_theme_options = {
     'source_url': 'https://github.com/heuer/gabbia',
     'source_icon': 'github',
