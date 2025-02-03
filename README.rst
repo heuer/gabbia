@@ -11,7 +11,7 @@ allowed to interact with a single application.
 
 However, Gabbia is not a sandbox.
 
-.. image:: https://github.com/heuer/gabbia/raw/master/docs/_static/images/online_keyboard.png
+.. image:: https://github.com/heuer/gabbia/raw/main/docs/_static/images/online_keyboard.png
     :alt: Gabbia runs foot with a virtual onscreen keyboard
 
 
