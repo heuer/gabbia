@@ -8,20 +8,16 @@ Configuration file for the Sphinx documentation builder.
 https://www.sphinx-doc.org/en/master/usage/configuration.html
 """
 import os
-import re
+import sys
 
+sys.path.insert(0, os.path.abspath('..'))
 
-def gabbia_version():
-    m = None
-    with open(os.path.join(os.path.abspath('..'), 'gabbia.py')) as f:
-        m = re.search(r'^__version[^"\']+["\']([^"\']+)["\']', f.read(), flags=re.MULTILINE)
-    return m.group(1) if m else 'INVALID'
-
+import gabbia
 
 project = 'Gabbia – A Wayland kiosk'
 copyright = '2024 - 2025, Lars Heuer'
 author = 'Lars Heuer'
-version = gabbia_version()
+version = gabbia.__version__
 
 extensions = [
     'sphinx.ext.autodoc',
