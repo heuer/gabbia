@@ -23,7 +23,7 @@ added in later versions if they make sense for Gabbia's intended use.
 * `Viewporter <https://wayland.app/protocols/viewporter>`_
 * `Single-pixel buffer <https://wayland.app/protocols/single-pixel-buffer-v1>`_
 * `XDG Decoration <https://wayland.app/protocols/xdg-decoration-unstable-v1>`_
-* `XDG Activation <https://wayland.app/protocols/xdg-activation-unstable-v1>`_
+* `XDG Activation <https://wayland.app/protocols/xdg-activation-v1>`_
 * `Relative Pointer <https://wayland.app/protocols/relative-pointer-unstable-v1>`_
 
 
