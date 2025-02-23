@@ -1186,7 +1186,7 @@ def _rgba(hex: str) -> tuple[float, float, float, float]:
     hex = hex.lstrip('#')
     if len(hex) not in (3, 6, 8):
         raise ValueError(f'Invalid hex color, must be 3, 6, or 8 characters long, got "{hex}"')
-    res = [int(i, 16) * 17 for i in hex] if len(hex) == 3 else [int(i, 16) for i in (hex[0:2], hex[2:4], hex[4:6])]
+    res = [int(i, 16) * 17 for i in hex] if len(hex) == 3 else [int(hex[i:i + 2], 16) for i in range(0, 6, 2)]
     res.append(int(hex[6:8], 16) if len(hex) == 8 else 255)
     return tuple(i / 255.0 for i in res)  # type: ignore
 
@@ -1273,12 +1273,6 @@ class Server:
         self._event_loop.add_signal(signal.SIGTERM, self._handle_signal)
 
         os.environ['XDG_CURRENT_DESKTOP'] = 'Gabbia'
-        if False:
-            os.environ['MOZ_ENABLE_WAYLAND'] = '1'
-            os.environ['QT_QPA_PLATFORM'] = 'wayland'
-            os.environ['GDK_BACKEND'] = 'wayland'
-            os.environ['SDL_VIDEODRIVER'] = 'wayland'
-            os.environ['ELECTRON_OZONE_PLATFORM_HINT'] = 'wayland'
 
     def run(self, cmd: str | list[str]) -> int:
         """\
