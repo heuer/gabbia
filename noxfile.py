@@ -50,7 +50,7 @@ def docs(session):
     if 'dev' not in gabbia.__version__:
         shutil.copyfile(os.path.join(man, 'gabbia.1'),
                         os.path.abspath(os.path.join(os.path.dirname(__file__),
-                                                     'data/usr/share/man/man1/', 'gabbia.1')))
+                                                     'data/share/man/man1/', 'gabbia.1')))
         session.log("'man/gabbia.1' has been modified, don't forget to commit")
 
 @nox.session(python=_PY_DEFAULT_VERSION)

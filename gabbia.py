@@ -323,8 +323,8 @@ class View:
         self.is_xdg: Final = is_xdg
         self.is_fullscreen = False
         self.was_fullscreen = False
-        self.title: str = ''
-        self.app_id: str = ''
+        self.title = ''
+        self.app_id = ''
         subscribe(self._surface.destroy_event, self._on_surface_destroy)
         if is_xdg:
             xdg_surface = self.xdg_surface
