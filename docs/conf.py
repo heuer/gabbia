@@ -36,8 +36,14 @@ html_theme = 'furo'
 html_title = f'{project} {version}'
 html_static_path = ['_static']
 html_theme_options = {
-    'globaltoc_collapse': False
+    'globaltoc_collapse': False,
+    "light_css_variables": {
+        "font-stack": '"Inclusive Sans", sans-serif',
+        "font-stack--headings": '"Inclusive Sans", sans-serif',
+    },
 }
+
+html_css_files = ["custom.css"]
 
 pygments_dark_style = 'lightbulb'
 

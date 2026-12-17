@@ -12,3 +12,5 @@ py.typed text eol=lf
 *.webp binary
 *.gif binary
 *.jpg binary
+*.woff2 binary
+
